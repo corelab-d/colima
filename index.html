@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///Users/omarjkuri/Downloads/cerveceria_colima_competitive_analysis_v2_3.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cervecería de Colima — Análisis Competitivo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f4ef;
+    color: #1a1a18;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section { margin-bottom: 2.5rem; }
+  .section-title {
+    font-size: 11px; font-weight: 500; color: #888780;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin-bottom: 1rem; padding-bottom: 8px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+  }
+  .card {
+    background: #fff; border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .brand-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  .brand-name { font-size: 15px; font-weight: 500; color: #1a1a18; }
+  .brand-sub { font-size: 12px; color: #888780; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 3px 8px; border-radius: 4px; margin: 2px 2px 2px 0;
+  }
+  .tag-blue   { background: #E6F1FB; color: #0C447C; }
+  .tag-teal   { background: #E1F5EE; color: #085041; }
+  .tag-amber  { background: #FAEEDA; color: #633806; }
+  .tag-coral  { background: #FAECE7; color: #712B13; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-green  { background: #EAF3DE; color: #27500A; }
+  .tag-gray   { background: #F1EFE8; color: #444441; }
+  .tag-pink   { background: #FBEAF0; color: #72243E; }
+  .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .metric {
+    background: #f5f4ef; border-radius: 8px; padding: 12px 14px;
+  }
+  .metric-label { font-size: 12px; color: #888780; margin-bottom: 4px; }
+  .metric-val { font-size: 20px; font-weight: 500; color: #1a1a18; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .insight-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-blue   { background: #378ADD; }
+  .dot-amber  { background: #EF9F27; }
+  .dot-teal   { background: #1D9E75; }
+  .dot-coral  { background: #D85A30; }
+  .dot-purple { background: #7F77DD; }
+  .dot-pink   { background: #D4537E; }
+  .insight-text { font-size: 13px; color: #5f5e5a; line-height: 1.5; }
+  .competitor-card {
+    background: #fff; border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .competitor-card.new     { border: 2px solid #D4537E; }
+  .competitor-card.closest { border: 2px solid #378ADD; }
+  .pos-bar-wrap { margin-top: 6px; }
+  .pos-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: #888780; margin-bottom: 3px;
+  }
+  .pos-bar-track { height: 6px; background: #f5f4ef; border-radius: 3px; overflow: hidden; }
+  .pos-bar-fill  { height: 100%; border-radius: 3px; }
+  .new-badge {
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 4px; background: #FBEAF0; color: #72243E;
+    display: inline-block; margin-bottom: 8px;
+  }
+  .closest-badge {
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 4px; background: #E6F1FB; color: #0C447C;
+    display: inline-block; margin-bottom: 8px;
+  }
+  table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  thead tr { border-bottom: 0.5px solid rgba(0,0,0,0.12); }
+  th { text-align: left; padding: 7px 8px; color: #888780; font-weight: 500; }
+  td { padding: 8px; color: #5f5e5a; }
+  tr:not(:last-child) td { border-bottom: 0.5px solid rgba(0,0,0,0.08); }
+  .charro-row td:first-child { color: #72243E; font-weight: 500; }
+  .charro-row { background: rgba(212,83,126,0.04); }
+  .note { font-size: 11px; color: #888780; margin-top: 8px; }
+  h1 { font-size: 20px; font-weight: 500; color: #1a1a18; }
+  .sub { font-size: 13px; color: #888780; }
+  .header-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+  .logo-circle {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #E6F1FB; display: flex; align-items: center;
+    justify-content: center; font-size: 15px; font-weight: 500; color: #0C447C;
+    flex-shrink: 0;
+  }
+  .opp-card {
+    background: #fff; border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 8px; padding: 12px 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="section">
+    <div class="header-wrap">
+      <div class="logo-circle">CC</div>
+      <div>
+        <h1>Cervecería de Colima — Análisis competitivo</h1>
+        <div class="sub">4 competidores analizados · Cerveza artesanal mexicana</div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="metric"><div class="metric-label">Fundación</div><div class="metric-val">2014</div></div>
+      <div class="metric"><div class="metric-label">Cervezas de línea</div><div class="metric-val">7+</div></div>
+      <div class="metric"><div class="metric-label">Competidores analizados</div><div class="metric-val">4</div></div>
+      <div class="metric"><div class="metric-label">Posición estimada</div><div class="metric-val">Top 5 MX</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Mapa de competidores — 4 marcas</div>
+    <div class="row2">
+
+      <div class="competitor-card closest">
+        <div class="closest-badge">Competidor más cercano</div>
+        <div class="brand-header">
+          <div class="brand-badge" style="background:#FAEEDA;color:#633806;">MW</div>
+          <div>
+            <div class="brand-name">Cervecería Wendlandt</div>
+            <div class="brand-sub">Ensenada, BC · 2012</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#5f5e5a;line-height:1.5;margin-bottom:10px;">Identidad costera del Pacífico. Premiada en múltiples concursos nacionales. Distribución nacional. Directamente nombrada como competidora de Colima por Allende.</div>
+        <div class="pill-row">
+          <span class="tag tag-amber">Identidad costera</span>
+          <span class="tag tag-amber">IPAs premiadas</span>
+          <span class="tag tag-amber">Distribución amplia</span>
+        </div>
+        <div class="pos-bar-wrap" style="margin-top:10px;">
+          <div class="pos-bar-label"><span>Reconocimiento nacional</span><span>Alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:80%;background:#378ADD;"></div></div>
+        </div>
+        <div class="pos-bar-wrap">
+          <div class="pos-bar-label"><span>Identidad regional fuerte</span><span>Medio</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:60%;background:#EF9F27;"></div></div>
+        </div>
+        <div class="pos-bar-wrap">
+          <div class="pos-bar-label"><span>Posicionamiento premium</span><span>Alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:78%;background:#1D9E75;"></div></div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <div class="brand-header">
+          <div class="brand-badge" style="background:#E1F5EE;color:#085041;">IN</div>
+          <div>
+            <div class="brand-name">Cervecería Insurgente</div>
+            <div class="brand-sub">Tijuana, BC · 2010</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#5f5e5a;line-height:1.5;margin-bottom:10px;">Pionera del movimiento craft. Branding rebelde: liberar de la "tiranía de la cerveza sin sabor". Colabs internacionales (Xocoveza + Stone). 15 años de trayectoria y medallas internacionales.</div>
+        <div class="pill-row">
+          <span class="tag tag-coral">Rebel branding</span>
+          <span class="tag tag-teal">IPAs intensas</span>
+          <span class="tag tag-teal">Colabs internacionales</span>
+        </div>
+        <div class="pos-bar-wrap" style="margin-top:10px;">
+          <div class="pos-bar-label"><span>Reconocimiento nacional</span><span>Muy alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:88%;background:#1D9E75;"></div></div>
+        </div>
+        <div class="pos-bar-wrap">
+          <div class="pos-bar-label"><span>Perfil hop-forward</span><span>Muy alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:92%;background:#1D9E75;"></div></div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <div class="brand-header">
+          <div class="brand-badge" style="background:#EEEDFE;color:#3C3489;">MI</div>
+          <div>
+            <div class="brand-name">Cervecería Minerva</div>
+            <div class="brand-sub">Guadalajara, Jalisco · 1996</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#5f5e5a;line-height:1.5;margin-bottom:10px;">La más antigua del grupo. Canal masivo (Oxxo, 7-Eleven). Fuerte en occidente de México. Línea sin alcohol y Lager Light. Compite en volumen y accesibilidad, no en premium.</div>
+        <div class="pill-row">
+          <span class="tag tag-purple">Canal masivo</span>
+          <span class="tag tag-purple">Precio accesible</span>
+          <span class="tag tag-purple">Occidente MX</span>
+        </div>
+        <div class="pos-bar-wrap" style="margin-top:10px;">
+          <div class="pos-bar-label"><span>Distribución masiva</span><span>Muy alta</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:90%;background:#7F77DD;"></div></div>
+        </div>
+        <div class="pos-bar-wrap">
+          <div class="pos-bar-label"><span>Posicionamiento premium</span><span>Bajo</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:35%;background:#EF9F27;"></div></div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <div class="brand-header">
+          <div class="brand-badge" style="background:#EAF3DE;color:#27500A;">AL</div>
+          <div>
+            <div class="brand-name">Cervecería Allende</div>
+            <div class="brand-sub">San Miguel de Allende, GTO</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#5f5e5a;line-height:1.5;margin-bottom:10px;">14 estados + exporta a USA, Alemania, España. Nombra a Colima como competidor directo. Fuerte en estilos complejos (Brown Ale). Apuesta al canal low-alcohol.</div>
+        <div class="pill-row">
+          <span class="tag tag-green">Exportación</span>
+          <span class="tag tag-green">14 estados</span>
+          <span class="tag tag-green">Brown Ale icónica</span>
+        </div>
+        <div class="pos-bar-wrap" style="margin-top:10px;">
+          <div class="pos-bar-label"><span>Alcance geográfico</span><span>Alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:78%;background:#639922;"></div></div>
+        </div>
+        <div class="pos-bar-wrap">
+          <div class="pos-bar-label"><span>Innovación portafolio</span><span>Alto</span></div>
+          <div class="pos-bar-track"><div class="pos-bar-fill" style="width:80%;background:#639922;"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Tabla de posicionamiento comparado</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Estilo núcleo</th>
+            <th>Mensaje central</th>
+            <th>Canal principal</th>
+            <th>Tono</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Colima</td>
+            <td>Lager, IPA, Session</td>
+            <td>"Pasión por Colima y la cerveza"</td>
+            <td>Ecommerce + Club</td>
+            <td><span class="tag tag-blue">Cálido / local</span></td>
+          </tr>
+
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Insurgente</td>
+            <td>IPA, Stout, Colabs</td>
+            <td>"Libérate de la cerveza sin sabor"</td>
+            <td>Tap rooms + distribución</td>
+            <td><span class="tag tag-coral">Rebelde / confrontacional</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Wendlandt</td>
+            <td>IPA, Stout, Pils</td>
+            <td>Calidad consistente + identidad marina</td>
+            <td>Distribución nacional</td>
+            <td><span class="tag tag-amber">Premium / tranquilo</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Minerva</td>
+            <td>Lager, Stout, Light</td>
+            <td>Amplia accesibilidad y estilos</td>
+            <td>Oxxo, 7-Eleven, super</td>
+            <td><span class="tag tag-purple">Amplio / inclusivo</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Allende</td>
+            <td>Brown Ale, estilos complejos</td>
+            <td>Calidad artesanal con alcance global</td>
+            <td>Distribución + exportación</td>
+            <td><span class="tag tag-green">Aspiracional / exportador</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Estrategias de ads observadas por marca</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Patrón creativo dominante</th>
+            <th>CTA típico</th>
+            <th>Palanca emocional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Colima</td>
+            <td>Paisaje volcánico + producto + ediciones limitadas</td>
+            <td>Suscríbete / Envío gratis</td>
+            <td>Orgullo local, pertenencia</td>
+          </tr>
+
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Insurgente</td>
+            <td>Edición limitada + colabs + UGC</td>
+            <td>"Sé un Insurgente" / FOMO</td>
+            <td>Rebeldía, tribu, contracultura</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Wendlandt</td>
+            <td>Fotografía de producto + certámenes ganados</td>
+            <td>Encuentra / Prueba</td>
+            <td>Calidad verificada, confianza</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;color:#1a1a18;">Allende</td>
+            <td>Storytelling de maestro cervecero + origen</td>
+            <td>Descúbrela / Exportamos</td>
+            <td>Orgullo artesanal, autenticidad</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Oportunidades para Colima frente a los 4 competidores</div>
+    <div class="card">
+      <div class="insight-row">
+        <div class="dot dot-amber"></div>
+        <div class="insight-text"><strong style="font-weight:500;">Contra Insurgente — el antídoto de la intensidad:</strong> el branding rebelde de Insurgente intimida a consumidores que buscan placer sin esfuerzo. Colima puede posicionarse como la "cerveza para los que simplemente quieren disfrutar".</div>
+      </div>
+      <div class="insight-row">
+        <div class="dot dot-coral"></div>
+        <div class="insight-text"><strong style="font-weight:500;">Contra Wendlandt — profundizar la narrativa de origen:</strong> Wendlandt tiene identidad marina genérica. Colima tiene el volcán de fuego, el trópico, las palmeras. Una campaña "¿de dónde viene tu cerveza?" pone a Colima en ventaja narrativa.</div>
+      </div>
+      <div class="insight-row">
+        <div class="dot dot-purple"></div>
+        <div class="insight-text"><strong style="font-weight:500;">Contra Minerva — el canal directo como diferenciador:</strong> Minerva depende del estante de Oxxo. Colima controla su relación con el consumidor vía ecommerce + Club. En ads de retargeting, resaltar la conveniencia del envío a domicilio.</div>
+      </div>
+      <div class="insight-row">
+        <div class="dot dot-teal"></div>
+        <div class="insight-text"><strong style="font-weight:500;">Oportunidad transversal — Mundial 2026:</strong> todo el sector proyecta +12% de producción y picos de venta de hasta 300% en tap rooms. Colima debe anticipar campañas de awareness Q3-Q4 2025 para posicionarse antes de la saturación publicitaria.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="./Cervecería de Colima — Análisis Competitivo_files/leaflet.min.css">
+  <style>
+    #map { height: 520px; width: 100%; border-radius: 10px; z-index: 1; }
+    .map-legend { background:#fff; border-radius:8px; padding:12px 14px; box-shadow:0 1px 6px rgba(0,0,0,0.12); font-size:12px; line-height:1.8; }
+    .map-legend-title { font-weight:600; color:#1a1a18; margin-bottom:6px; font-size:12px; }
+    .legend-dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+    .legend-ring { display:inline-block; width:14px; height:14px; border-radius:50%; border:2px solid #E74C3C; background:rgba(231,76,60,0.18); margin-right:5px; vertical-align:middle; }
+    .leaflet-popup-content { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:12px; line-height:1.6; min-width:170px; }
+    .popup-city { font-size:13px; font-weight:600; color:#1a1a18; margin-bottom:4px; }
+    .popup-consumo { font-size:12px; color:#E74C3C; font-weight:500; margin-bottom:6px; }
+    .popup-brands { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+    .popup-brand { display:inline-flex; align-items:center; gap:4px; font-size:11px; background:#f5f4ef; border-radius:4px; padding:2px 7px; }
+    .popup-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+    .gap-box { background:#fff; border:0.5px solid rgba(0,0,0,0.12); border-radius:10px; padding:14px 16px; margin-top:14px; }
+    .gap-row { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:12px; color:#5f5e5a; line-height:1.5; }
+    .gap-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; margin-top:3px; }
+    .table-consumo { width:100%; border-collapse:collapse; font-size:12px; margin-top:14px; }
+    .table-consumo th { text-align:left; padding:7px 10px; background:#f5f4ef; color:#888780; font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; }
+    .table-consumo td { padding:7px 10px; border-bottom:0.5px solid rgba(0,0,0,0.07); color:#5f5e5a; }
+    .table-consumo tr:last-child td { border-bottom:none; }
+    .consumo-val { font-weight:600; color:#E74C3C; }
+    .badge-rank { font-size:10px; font-weight:500; padding:2px 6px; border-radius:4px; background:#E6F1FB; color:#0C447C; }
+  </style>
+
+  <div class="section">
+    <div class="section-title">Distribución por competidor vs. consumo estimado por ciudad</div>
+    <div class="card" style="padding:1.25rem;">
+
+      <!-- Leyenda superior -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1rem;align-items:center;">
+        <span style="font-size:12px;color:#888780;font-weight:500;">Distribución:</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span class="legend-dot" style="background:#378ADD;"></span>Colima</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span class="legend-dot" style="background:#1D9E75;"></span>Insurgente</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span class="legend-dot" style="background:#EF9F27;"></span>Wendlandt</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span class="legend-dot" style="background:#7F77DD;"></span>Minerva</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span class="legend-dot" style="background:#639922;"></span>Allende</span>
+        <span style="margin-left:10px;font-size:12px;color:#888780;font-weight:500;">Consumo per cápita:</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:12px;"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #E74C3C;background:rgba(231,76,60,0.12);"></span> Burbuja = mayor consumo</span>
+        <span style="font-size:11px;color:#888780;">· Haz clic en una ciudad para ver detalle</span>
+      </div>
+
+      <!-- Mapa Leaflet -->
+      <div id="map" class="leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 10; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/13.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(231px, 42px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/13(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(487px, 42px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/12.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(231px, -214px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/12(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(487px, -214px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/14.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(231px, 298px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/14(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(487px, 298px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/13(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-25px, 42px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/13(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(743px, 42px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/12(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-25px, -214px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/12(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(743px, -214px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/14(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-25px, 298px, 0px); opacity: 1;"><img alt="" src="./Cervecería de Colima — Análisis Competitivo_files/14(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(743px, 298px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1102" height="624" viewBox="-92 -52 1102 624" style="transform: translate3d(-92px, -52px, 0px);"><g><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M490.253688888889,204.823444937751a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M519.1735111111116,359.05118385285004a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M424.21333333333405,329.3080792916071a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M798.6572444444446,317.0986739274199a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M112.7352888888895,26.841193688380372a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M122.79324444444455,44.266662217714384a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M416.68000000000075,363.57036352228624a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M485.49155555555535,323.1309025198743a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M359.8858666666674,129.39050076915237a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M591.4174222222227,365.311649810139a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M738.5788444444443,321.8429355215867a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 "></path><path class="leaflet-interactive" stroke="#E74C3C" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#E74C3C" fill-opacity="0.1" fill-rule="evenodd" d="M545.2679111111115,368.49204848442014a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 "></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(504px, 205px, 0px); z-index: 205;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(508px, 205px, 0px); z-index: 205;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(513px, 205px, 0px); z-index: 205;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(506px, 200px, 0px); z-index: 200;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(511px, 200px, 0px); z-index: 200;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(508px, 205px, 0px); z-index: 205;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Monterrey</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(531px, 359px, 0px); z-index: 359;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(535px, 359px, 0px); z-index: 359;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(540px, 359px, 0px); z-index: 359;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(533px, 354px, 0px); z-index: 354;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(537px, 354px, 0px); z-index: 354;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(535px, 359px, 0px); z-index: 359;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">CDMX</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(435px, 329px, 0px); z-index: 329;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(439px, 329px, 0px); z-index: 329;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(444px, 329px, 0px); z-index: 329;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(437px, 324px, 0px); z-index: 324;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(441px, 324px, 0px); z-index: 324;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(439px, 329px, 0px); z-index: 329;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Guadalajara</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(810px, 317px, 0px); z-index: 317;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(815px, 317px, 0px); z-index: 317;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(819px, 317px, 0px); z-index: 317;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(812px, 312px, 0px); z-index: 312;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-4px;margin-top:8px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(815px, 317px, 0px); z-index: 317;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Cancún</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(123px, 27px, 0px); z-index: 27;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(128px, 27px, 0px); z-index: 27;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(132px, 27px, 0px); z-index: 27;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(128px, 27px, 0px); z-index: 27;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Tijuana</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(133px, 44px, 0px); z-index: 44;"><div style="width:11px;height:11px;border-radius:50%;background:#EF9F27;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(138px, 44px, 0px); z-index: 44;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(142px, 44px, 0px); z-index: 44;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(138px, 44px, 0px); z-index: 44;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Ensenada</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(426px, 364px, 0px); z-index: 364;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(431px, 364px, 0px); z-index: 364;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(431px, 364px, 0px); z-index: 364;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Colima</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(494px, 323px, 0px); z-index: 323;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(498px, 323px, 0px); z-index: 323;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(503px, 323px, 0px); z-index: 323;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(498px, 323px, 0px); z-index: 323;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">San Miguel de Allende</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(372px, 129px, 0px); z-index: 129;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(377px, 129px, 0px); z-index: 129;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(381px, 129px, 0px); z-index: 129;"><div style="width:11px;height:11px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(377px, 129px, 0px); z-index: 129;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Chihuahua</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(599px, 365px, 0px); z-index: 365;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(603px, 365px, 0px); z-index: 365;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(608px, 365px, 0px); z-index: 365;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(603px, 365px, 0px); z-index: 365;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Veracruz</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(747px, 322px, 0px); z-index: 322;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(752px, 322px, 0px); z-index: 322;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(752px, 322px, 0px); z-index: 322;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Mérida</div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(552px, 369px, 0px); z-index: 369;"><div style="width:11px;height:11px;border-radius:50%;background:#378ADD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:-8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(556px, 369px, 0px); z-index: 369;"><div style="width:11px;height:11px;border-radius:50%;background:#7F77DD;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:0px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -5px; margin-top: -5px; width: 11px; height: 11px; transform: translate3d(561px, 369px, 0px); z-index: 369;"><div style="width:11px;height:11px;border-radius:50%;background:#639922;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:8px;margin-top:0px;"></div></div><div class="leaflet-marker-icon leaflet-zoom-animated" tabindex="0" role="button" style="margin-left: -60px; margin-top: -20px; width: 120px; height: 16px; transform: translate3d(556px, 369px, 0px); z-index: 369;"><div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">Puebla</div></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="file:///Users/omarjkuri/Downloads/cerveceria_colima_competitive_analysis_v2_3.html#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="file:///Users/omarjkuri/Downloads/cerveceria_colima_competitive_analysis_v2_3.html#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="map-legend leaflet-control"><div class="map-legend-title">Marcas</div><div><span class="legend-dot" style="background:#378ADD;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>Colima</div><div><span class="legend-dot" style="background:#1D9E75;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>Insurgente</div><div><span class="legend-dot" style="background:#EF9F27;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>Wendlandt</div><div><span class="legend-dot" style="background:#7F77DD;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>Minerva</div><div><span class="legend-dot" style="background:#639922;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>Allende</div><div style="margin-top:8px;padding-top:8px;border-top:0.5px solid rgba(0,0,0,0.1);"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #E74C3C;background:rgba(231,76,60,0.15);margin-right:5px;vertical-align:middle;"></span>Consumo per cápita</div></div><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> © OpenStreetMap contributors © CARTO</div></div></div></div>
+
+      <!-- Tabla de consumo + gaps -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:0;">
+
+        <div>
+          <table class="table-consumo">
+            <thead><tr><th>Ciudad</th><th>L/pc/año</th><th>Nota</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Monterrey (NL)</strong></td><td class="consumo-val">72 L</td><td><span class="badge-rank">#1 nacional</span></td></tr>
+              <tr><td>CDMX</td><td class="consumo-val">68 L</td><td style="color:#888780;">Mayor volumen total</td></tr>
+              <tr><td>Chihuahua / Norte</td><td class="consumo-val">~65 L</td><td style="color:#888780;">Región de alto consumo</td></tr>
+              <tr><td>Cancún (Q.Roo)</td><td class="consumo-val">66 L</td><td style="color:#888780;">Turismo + calor</td></tr>
+              <tr><td>Guadalajara (JAL)</td><td class="consumo-val">62 L</td><td style="color:#888780;">#1 producción artesanal</td></tr>
+              <tr><td>Colima (COL)</td><td class="consumo-val">~58 L</td><td style="color:#888780;">Sede Cervecería Colima</td></tr>
+              <tr><td>Tijuana / Ensenada</td><td class="consumo-val">~55 L</td><td style="color:#888780;">Cuna artesanal MX</td></tr>
+              <tr><td><em>Promedio nacional</em></td><td style="color:#888780;">68 L</td><td style="color:#b4b2a9;font-size:11px;">INEGI / SHCP 2024</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:11px;color:#b4b2a9;margin-top:8px;">Fuentes: INEGI 2024 · SHCP · Milenio · Scielo.org.mx</div>
+        </div>
+
+        <div class="gap-box">
+          <div style="font-size:12px;font-weight:600;color:#1a1a18;margin-bottom:10px;">Gaps de distribución identificados</div>
+          <div class="gap-row"><div class="gap-dot" style="background:#378ADD;"></div><div><strong style="font-weight:500;">Colima:</strong> buena cobertura nacional, pero el norte (Monterrey, Chihuahua) es débil vs. Insurgente y Wendlandt.</div></div>
+          <div class="gap-row"><div class="gap-dot" style="background:#7F77DD;"></div><div><strong style="font-weight:500;">Minerva:</strong> domina sureste y canal masivo, pero sin experiencia de marca ni tap rooms.</div></div>
+          <div class="gap-row"><div class="gap-dot" style="background:#639922;"></div><div><strong style="font-weight:500;">Allende:</strong> fuerte en Bajío y Centro, débil en el Pacífico — territorio natural de Colima.</div></div>
+          <div class="gap-row"><div class="gap-dot" style="background:#E74C3C;"></div><div><strong style="font-weight:500;">Cancún + sureste</strong> = oportunidad abierta para Colima con ecommerce propio y envío nacional.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="./Cervecería de Colima — Análisis Competitivo_files/leaflet.min.js"></script>
+  <script>
+  (function() {
+    var map = L.map('map', {
+      center: [23.5, -102.5],
+      zoom: 5,
+      zoomControl: true,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© OpenStreetMap contributors © CARTO',
+      subdomains: 'abcd',
+      maxZoom: 10
+    }).addTo(map);
+
+    var brands = {
+      Colima:     { color: '#378ADD', label: 'Colima' },
+      Insurgente: { color: '#1D9E75', label: 'Insurgente' },
+      Wendlandt:  { color: '#EF9F27', label: 'Wendlandt' },
+      Minerva:    { color: '#7F77DD', label: 'Minerva' },
+      Allende:    { color: '#639922', label: 'Allende' }
+    };
+
+    var cities = [
+      {
+        name: 'Monterrey', lat: 25.686, lng: -100.316,
+        consumo: 72, nota: '#1 nacional en consumo per cápita',
+        brands: ['Colima','Insurgente','Wendlandt','Minerva','Allende'],
+        gap: null
+      },
+      {
+        name: 'CDMX', lat: 19.432, lng: -99.133,
+        consumo: 68, nota: 'Mayor volumen total del país',
+        brands: ['Colima','Insurgente','Wendlandt','Minerva','Allende'],
+        gap: null
+      },
+      {
+        name: 'Guadalajara', lat: 20.66, lng: -103.35,
+        consumo: 62, nota: '#1 estado en producción artesanal',
+        brands: ['Colima','Insurgente','Wendlandt','Minerva','Allende'],
+        gap: null
+      },
+      {
+        name: 'Cancún', lat: 21.161, lng: -86.851,
+        consumo: 66, nota: 'Turismo + calor · Oportunidad para Colima',
+        brands: ['Insurgente','Minerva','Wendlandt','Colima'],
+        gap: '⚠️ Gap: Colima con distribución limitada aquí'
+      },
+      {
+        name: 'Tijuana', lat: 32.514, lng: -117.038,
+        consumo: 55, nota: 'Cuna de la cerveza artesanal MX',
+        brands: ['Insurgente','Wendlandt','Colima'],
+        gap: null
+      },
+      {
+        name: 'Ensenada', lat: 31.866, lng: -116.596,
+        consumo: 55, nota: 'Sede de Wendlandt · Hub craft BC',
+        brands: ['Wendlandt','Insurgente','Colima'],
+        gap: null
+      },
+      {
+        name: 'Colima', lat: 19.245, lng: -103.725,
+        consumo: 58, nota: 'Sede de Cervecería de Colima',
+        brands: ['Colima','Minerva'],
+        gap: null
+      },
+      {
+        name: 'San Miguel de Allende', lat: 20.914, lng: -100.745,
+        consumo: 56, nota: 'Sede de Cervecería Allende',
+        brands: ['Allende','Colima','Insurgente'],
+        gap: null
+      },
+      {
+        name: 'Chihuahua', lat: 28.635, lng: -106.089,
+        consumo: 65, nota: 'Región norte de alto consumo',
+        brands: ['Minerva','Allende','Insurgente'],
+        gap: '⚠️ Gap: Colima sin presencia fuerte en norte'
+      },
+      {
+        name: 'Veracruz', lat: 19.173, lng: -96.134,
+        consumo: 50, nota: 'Mercado costero en crecimiento',
+        brands: ['Colima','Minerva','Allende'],
+        gap: null
+      },
+      {
+        name: 'Mérida', lat: 20.967, lng: -89.623,
+        consumo: 52, nota: 'Mercado del sureste',
+        brands: ['Minerva','Allende'],
+        gap: '⚠️ Gap: Colima sin presencia, oportunidad e-commerce'
+      },
+      {
+        name: 'Monterrey', lat: 25.686, lng: -100.316,
+        consumo: 72, nota: '#1 en consumo per cápita',
+        brands: ['Colima','Insurgente','Wendlandt','Minerva','Allende'],
+        gap: null
+      },
+      {
+        name: 'Puebla', lat: 19.041, lng: -98.206,
+        consumo: 48, nota: 'Mercado central en crecimiento',
+        brands: ['Colima','Minerva','Allende'],
+        gap: null
+      }
+    ];
+
+    // Remove duplicate Monterrey
+    var seen = {};
+    cities = cities.filter(function(c) {
+      var k = c.name + c.lat;
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
+
+    cities.forEach(function(city) {
+      // Bubble de consumo (círculo rojo translúcido)
+      var radius = Math.max(18000, city.consumo * 1100);
+      L.circle([city.lat, city.lng], {
+        radius: radius,
+        color: '#E74C3C',
+        fillColor: '#E74C3C',
+        fillOpacity: 0.10,
+        weight: 1.5,
+        opacity: 0.5
+      }).addTo(map);
+
+      // Construir popup
+      var brandHTML = city.brands.map(function(b) {
+        return '<span class="popup-brand"><span class="popup-dot" style="background:' + brands[b].color + ';"></span>' + brands[b].label + '</span>';
+      }).join('');
+
+      var gapHTML = city.gap ? '<div style="margin-top:6px;font-size:11px;color:#D85A30;">' + city.gap + '</div>' : '';
+
+      var popupContent = '<div class="popup-city">' + city.name + '</div>' +
+        '<div class="popup-consumo">🍺 ' + city.consumo + ' L / persona / año</div>' +
+        '<div style="font-size:11px;color:#888780;margin-bottom:6px;">' + city.nota + '</div>' +
+        '<div style="font-size:11px;font-weight:500;color:#444441;margin-bottom:4px;">Marcas presentes:</div>' +
+        '<div class="popup-brands">' + brandHTML + '</div>' +
+        gapHTML;
+
+      // Marcadores de marcas (pequeños círculos de color)
+      var offsets = [[-8,0],[0,0],[8,0],[-4,8],[4,8]];
+      city.brands.forEach(function(b, i) {
+        var off = offsets[i] || [0,0];
+        var dotIcon = L.divIcon({
+          className: '',
+          html: '<div style="width:11px;height:11px;border-radius:50%;background:' + brands[b].color + ';border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);margin-left:' + off[0] + 'px;margin-top:' + off[1] + 'px;"></div>',
+          iconSize: [11,11],
+          iconAnchor: [5,5]
+        });
+        L.marker([city.lat + off[1]*0.025, city.lng + off[0]*0.025], { icon: dotIcon })
+          .bindPopup(popupContent, { maxWidth: 260 })
+          .addTo(map);
+      });
+
+      // Etiqueta de ciudad
+      var labelIcon = L.divIcon({
+        className: '',
+        html: '<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;font-weight:600;color:#1a1a18;white-space:nowrap;text-shadow:0 1px 3px #fff,0 -1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff;">' + city.name + '</div>',
+        iconSize: [120,16],
+        iconAnchor: [60,20]
+      });
+      L.marker([city.lat, city.lng], { icon: labelIcon, interactive: false }).addTo(map);
+    });
+
+    // Leyenda de marcas en el mapa
+    var legend = L.control({ position: 'bottomright' });
+    legend.onAdd = function() {
+      var div = L.DomUtil.create('div','map-legend');
+      div.innerHTML = '<div class="map-legend-title">Marcas</div>' +
+        Object.values(brands).map(function(b) {
+          return '<div><span class="legend-dot" style="background:' + b.color + ';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;"></span>' + b.label + '</div>';
+        }).join('') +
+        '<div style="margin-top:8px;padding-top:8px;border-top:0.5px solid rgba(0,0,0,0.1);"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #E74C3C;background:rgba(231,76,60,0.15);margin-right:5px;vertical-align:middle;"></span>Consumo per cápita</div>';
+      return div;
+    };
+    legend.addTo(map);
+  })();
+  </script>
+
+  <div style="text-align:center;padding:1rem 0 0.5rem;font-size:11px;color:#b4b2a9;">
+    Análisis competitivo — Cervecería de Colima · Skill: competitive-ads-extractor · Abril 2026
+  </div>
+
+</div>
+
+
+</body></html>
